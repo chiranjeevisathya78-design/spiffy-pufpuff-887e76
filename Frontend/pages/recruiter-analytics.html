@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics - Recruiter</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>.wrap{max-width:980px;margin:0 auto;padding:24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px}#funnel{margin-top:18px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Recruiter Analytics</h1>
+    <div class="grid">
+      <div class="card"><strong>Job Views</strong><p>2,840</p></div>
+      <div class="card"><strong>Applications</strong><p>143</p></div>
+      <div class="card"><strong>Shortlisted</strong><p>18</p></div>
+    </div>
+    <div id="funnel" class="card">
+      <h3>Application Funnel</h3>
+      <p>Views: 2,840 -> Applications: 143 -> Reviewed: 67 -> Shortlisted: 18 -> Interviews: 6</p>
+    </div>
+    <a class="btn btn-ghost" href="recruiter.html">Back to Recruiter Dashboard</a>
+  </div>
+  <script src="../js/config.js"></script><script src="../js/auth.js"></script><script>if(!requireAuth()){};</script>
+</body>
+</html>

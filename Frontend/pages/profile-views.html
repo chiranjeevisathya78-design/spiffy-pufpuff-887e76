@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Views - CareerSphere</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    .wrap { max-width: 920px; margin: 0 auto; padding: 24px; }
+    .item { background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; }
+    .meta { color:var(--text-secondary); font-size:0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Profile Views</h1>
+    <p class="meta" style="margin-bottom:16px;">People who viewed your profile recently.</p>
+    <div class="item"><strong>Recruiter - Google</strong><div class="meta">Viewed 2 hours ago</div></div>
+    <div class="item"><strong>Talent Partner - Razorpay</strong><div class="meta">Viewed yesterday</div></div>
+    <div class="item"><strong>Hiring Team - Swiggy</strong><div class="meta">Viewed 2 days ago</div></div>
+    <a class="btn btn-ghost" href="dashboard.html">Back to Dashboard</a>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>if (!requireAuth()) {}</script>
+</body>
+</html>

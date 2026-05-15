@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interviews - CareerSphere</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    table { width:100%; border-collapse: collapse; background:var(--bg-2); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+    th, td { padding:12px; border-bottom:1px solid var(--border); text-align:left; }
+    th { color:var(--text-muted); font-size:0.75rem; text-transform:uppercase; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Interview Scheduled</h1>
+    <table>
+      <thead><tr><th>Company</th><th>Role</th><th>Round</th><th>Date</th></tr></thead>
+      <tbody>
+        <tr><td>Google</td><td>ML Engineer</td><td>Technical 1</td><td>2026-05-14 15:00</td></tr>
+        <tr><td>Razorpay</td><td>Product Manager</td><td>Hiring Manager</td><td>2026-05-16 11:30</td></tr>
+      </tbody>
+    </table>
+    <a class="btn btn-ghost" style="margin-top:16px" href="dashboard.html">Back to Dashboard</a>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>if (!requireAuth()) {}</script>
+</body>
+</html>

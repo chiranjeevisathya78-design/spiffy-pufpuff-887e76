@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shortlisted - Recruiter</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>.wrap{max-width:980px;margin:0 auto;padding:24px}.card{background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:10px}</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Shortlisted Candidates</h1>
+    <div id="shortlistedList"></div>
+    <a class="btn btn-ghost" href="recruiter.html">Back to Recruiter Dashboard</a>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+    if(!requireAuth()){}
+    const list = JSON.parse(localStorage.getItem('cs-shortlisted') || '[]');
+    const root = document.getElementById('shortlistedList');
+    root.innerHTML = list.length
+      ? list.map(n => `<div class="card"><strong>${n}</strong></div>`).join('')
+      : '<div class="card">No shortlisted candidates yet.</div>';
+  </script>
+</body>
+</html>

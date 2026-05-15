@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerSphere — Find Your Next Chapter</title>
+  <meta name="description" content="CareerSphere is the modern job portal and professional network built for ambitious minds." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/animations.css" />
+  <link rel="stylesheet" href="styles/dark-mode.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">Career<span class="accent">Sphere</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="pages/jobs.html" class="nav-link">Jobs</a>
+        <a href="#trending" class="nav-link">Trending</a>
+        <a href="#" class="nav-link">Companies</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <span class="theme-icon">☽</span>
+        </button>
+        <a href="pages/login.html" class="btn btn-ghost">Sign In</a>
+        <a href="pages/register.html" class="btn btn-primary">Get Started</a>
+      </div>
+      <button class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge animate-in" style="--delay: 0s">
+        <span class="badge-dot"></span>
+        <span>10,000+ jobs posted this week</span>
+      </div>
+      <h1 class="hero-title animate-in" style="--delay: 0.1s">
+        Find Your Next<br />
+        <span class="typed-wrapper">
+          <span class="typed-text" id="typedText"></span>
+          <span class="cursor">|</span>
+        </span>
+      </h1>
+      <p class="hero-subtitle animate-in" style="--delay: 0.2s">
+        CareerSphere connects ambitious professionals with world-class opportunities. Build your network, showcase your skills, and land your dream role.
+      </p>
+      <div class="hero-actions animate-in" style="--delay: 0.3s">
+        <a href="pages/register.html" class="btn btn-primary btn-lg">
+          <span>Start for Free</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="pages/recruiter.html" class="btn btn-outline btn-lg">Post a Job</a>
+      </div>
+      <div class="hero-stats animate-in" style="--delay: 0.4s">
+        <div class="stat">
+          <span class="stat-number" data-target="50000">0</span>
+          <span class="stat-label">Job Seekers</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="8500">0</span>
+          <span class="stat-label">Companies</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <span class="stat-number" data-target="120000">0</span>
+          <span class="stat-label">Jobs Posted</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING JOB CARDS -->
+    <div class="floating-cards">
+      <div class="float-card fc-1 animate-float">
+        <img src="https://ui-avatars.com/api/?name=Google&background=4285F4&color=fff&size=40" alt="Google" />
+        <div>
+          <p class="fc-role">Senior UX Designer</p>
+          <p class="fc-company">Google · Remote</p>
+        </div>
+        <span class="fc-badge">New</span>
+      </div>
+      <div class="float-card fc-2 animate-float" style="--delay:0.5s">
+        <img src="https://ui-avatars.com/api/?name=Meta&background=1877F2&color=fff&size=40" alt="Meta" />
+        <div>
+          <p class="fc-role">ML Engineer</p>
+          <p class="fc-company">Meta · Bengaluru</p>
+        </div>
+        <span class="fc-badge hot">Hot</span>
+      </div>
+      <div class="float-card fc-3 animate-float" style="--delay:1s">
+        <img src="https://ui-avatars.com/api/?name=Stripe&background=635BFF&color=fff&size=40" alt="Stripe" />
+        <div>
+          <p class="fc-role">Backend Developer</p>
+          <p class="fc-company">Stripe · Hybrid</p>
+        </div>
+        <span class="fc-badge">₹32 LPA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEARCH SECTION -->
+  <section class="search-section">
+    <div class="container">
+      <div class="search-box glass-card">
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          <input type="text" placeholder="Job title, skills, or keywords..." class="search-input" id="searchInput" />
+          <div class="search-suggestions" id="searchSuggestions"></div>
+        </div>
+        <div class="search-field">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <input type="text" placeholder="City, state, or remote..." class="search-input" />
+        </div>
+        <button class="btn btn-primary search-btn">Find Jobs</button>
+      </div>
+      <div class="popular-tags">
+        <span class="tag-label">Trending:</span>
+        <a href="#" class="tag">React Developer</a>
+        <a href="#" class="tag">Data Science</a>
+        <a href="#" class="tag">Product Manager</a>
+        <a href="#" class="tag">DevOps</a>
+        <a href="#" class="tag">UI/UX</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">Why CareerSphere?</p>
+        <h2 class="section-title">Everything you need to<br /><span class="gradient-text">grow your career</span></h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass-card reveal">
+          <div class="feature-icon">🎯</div>
+          <h3>Smart Job Matching</h3>
+          <p>AI-powered recommendations tailored to your skills, experience, and career goals.</p>
+        </div>
+        <div class="feature-card glass-card reveal" style="--reveal-delay: 0.1s">
+          <div class="feature-icon">🔗</div>
+          <h3>Professional Network</h3>
+          <p>Connect with industry leaders, peers, and mentors across every domain.</p>
+        </div>
+        <div class="feature-card glass-card reveal" style="--reveal-delay: 0.2s">
+          <div class="feature-icon">⚡</div>
+          <h3>One-Click Apply</h3>
+          <p>Apply to hundreds of jobs instantly with your CareerSphere profile.</p>
+        </div>
+        <div class="feature-card glass-card reveal" style="--reveal-delay: 0.3s">
+          <div class="feature-icon">📊</div>
+          <h3>Application Tracker</h3>
+          <p>Track every application, interview, and offer in one beautiful dashboard.</p>
+        </div>
+        <div class="feature-card glass-card reveal" style="--reveal-delay: 0.4s">
+          <div class="feature-icon">🏆</div>
+          <h3>Skill Endorsements</h3>
+          <p>Get your skills validated by colleagues and industry professionals.</p>
+        </div>
+        <div class="feature-card glass-card reveal" style="--reveal-delay: 0.5s">
+          <div class="feature-icon">🔔</div>
+          <h3>Smart Alerts</h3>
+          <p>Never miss an opportunity with real-time job alerts matched to your profile.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRENDING JOBS SECTION -->
+  <section class="trending-section" id="trending">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-eyebrow">🔥 Hot Right Now</p>
+        <h2 class="section-title">Trending <span class="gradient-text">Opportunities</span></h2>
+      </div>
+      <div class="jobs-grid" id="trendingJobs">
+        <!-- Populated by JS -->
+      </div>
+      <div class="section-footer">
+        <a href="pages/jobs.html" class="btn btn-outline">View All Jobs →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA SECTION -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card glass-card">
+        <div class="cta-orb cta-orb-1"></div>
+        <div class="cta-orb cta-orb-2"></div>
+        <h2>Ready to take the next step?</h2>
+        <p>Join over 50,000 professionals who found their perfect role through CareerSphere.</p>
+        <div class="cta-actions">
+          <a href="pages/register.html" class="btn btn-primary btn-lg">Create Free Account</a>
+          <a href="pages/recruiter.html" class="btn btn-ghost btn-lg">Hire Talent →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">Career<span class="accent">Sphere</span></span>
+          </a>
+          <p>The modern professional network for the next generation of talent.</p>
+        </div>
+        <div class="footer-links">
+          <h4>For Job Seekers</h4>
+          <a href="#">Browse Jobs</a>
+          <a href="#">Career Advice</a>
+          <a href="#">Resume Tips</a>
+        </div>
+        <div class="footer-links">
+          <h4>For Recruiters</h4>
+          <a href="#">Post a Job</a>
+          <a href="#">Find Candidates</a>
+          <a href="#">Pricing</a>
+        </div>
+        <div class="footer-links">
+          <h4>Company</h4>
+          <a href="#">About</a>
+          <a href="#">Blog</a>
+          <a href="#">Privacy Policy</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2025 CareerSphere. Built with ♥ for the next generation of professionals.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/animations.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

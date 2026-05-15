@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network - CareerSphere</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+    .card { background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .name { font-weight:700; margin-bottom:4px; }
+    .meta { color:var(--text-secondary); font-size:0.84rem; margin-bottom:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>Network</h1>
+      <a class="btn btn-ghost" href="dashboard.html">Back to Dashboard</a>
+    </div>
+    <div class="grid">
+      <div class="card"><p class="name">Priya Sharma</p><p class="meta">Product Designer</p><a class="btn btn-primary" href="messages.html?user=Priya%20Sharma">Message</a></div>
+      <div class="card"><p class="name">Rahul Verma</p><p class="meta">ML Engineer</p><a class="btn btn-primary" href="messages.html?user=Rahul%20Verma">Message</a></div>
+      <div class="card"><p class="name">Sneha Iyer</p><p class="meta">Hiring Manager</p><a class="btn btn-primary" href="messages.html?user=Sneha%20Iyer">Message</a></div>
+      <div class="card"><p class="name">Amit Shah</p><p class="meta">Frontend Engineer</p><a class="btn btn-primary" href="messages.html?user=Amit%20Shah">Message</a></div>
+    </div>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>if (!requireAuth()) {}</script>
+</body>
+</html>

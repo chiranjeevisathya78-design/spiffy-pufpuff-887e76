@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings - CareerSphere</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    .wrap { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .grid { display:grid; gap:14px; }
+    .card { background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .row { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px; }
+    .muted { color:var(--text-secondary); font-size:0.85rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="head">
+      <h1>Settings</h1>
+      <a class="btn btn-ghost" href="dashboard.html">Back</a>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h3>Account</h3>
+        <p class="muted">Manage profile details and security.</p>
+        <div class="row"><span>Email notifications</span><input type="checkbox" checked /></div>
+        <div class="row"><span>Two-factor authentication</span><input type="checkbox" /></div>
+      </div>
+
+      <div class="card">
+        <h3>Privacy</h3>
+        <p class="muted">Control profile visibility and discoverability.</p>
+        <div class="row"><span>Show profile to recruiters</span><input type="checkbox" checked /></div>
+        <div class="row"><span>Open to work badge</span><input type="checkbox" checked /></div>
+      </div>
+
+      <div class="card">
+        <h3>Preferences</h3>
+        <p class="muted">Customize your app experience.</p>
+        <button class="btn btn-primary" onclick="showToast('Saved','Your settings were updated','success')">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/config.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>if (!requireAuth()) {}</script>
+</body>
+</html>

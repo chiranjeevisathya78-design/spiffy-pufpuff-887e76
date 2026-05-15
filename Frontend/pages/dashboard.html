@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — CareerSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    body { overflow-x: hidden; }
+
+    /* LAYOUT */
+    .app-layout {
+      display: grid;
+      grid-template-columns: 260px 1fr 300px;
+      grid-template-rows: 60px 1fr;
+      min-height: 100vh;
+    }
+
+    /* TOP NAVBAR */
+    .app-navbar {
+      grid-column: 1 / -1;
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+    }
+    .app-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; width: 260px; }
+    .app-search {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      max-width: 480px;
+    }
+    .app-search input { background: transparent; border: none; outline: none; font-family: var(--font-body); font-size: 0.88rem; color: var(--text-primary); width: 100%; }
+    .app-search input::placeholder { color: var(--text-muted); }
+    .nav-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+    .notif-btn {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      width: 38px; height: 38px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      transition: all 0.2s;
+    }
+    .notif-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .notif-dot {
+      position: absolute;
+      top: 7px; right: 7px;
+      width: 8px; height: 8px;
+      background: #ef4444;
+      border-radius: 50%;
+      border: 2px solid var(--bg-2);
+    }
+
+    .user-menu {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 12px 6px 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .user-menu:hover { border-color: var(--accent); }
+    .user-avatar {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: white;
+    }
+    .user-name { font-size: 0.85rem; font-weight: 500; }
+
+    /* SIDEBAR */
+    .sidebar {
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+
+    .sidebar-section { margin-bottom: 8px; margin-top: 8px; }
+    .sidebar-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); padding: 0 12px; margin-bottom: 4px; }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+    .sidebar-link:hover { background: var(--surface); color: var(--text-primary); }
+    .sidebar-link.active { background: rgba(124, 58, 237, 0.12); color: var(--accent); }
+    .sidebar-link .icon { font-size: 1.1rem; width: 20px; text-align: center; }
+    .sidebar-badge {
+      margin-left: auto;
+      background: var(--accent);
+      color: white;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 100px;
+    }
+
+    /* MAIN CONTENT */
+    .main-content {
+      background: var(--bg);
+      padding: 28px;
+      overflow-y: auto;
+      height: calc(100vh - 60px);
+    }
+
+    .page-title { font-size: 1.5rem; font-weight: 700; margin-bottom: 4px; }
+    .page-sub { color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 28px; }
+
+    /* STATS CARDS */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .stat-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+    .stat-card:hover { border-color: var(--border-hover); transform: translateY(-3px); }
+    .stat-card-header { display: flex; align-items: center; justify-content: space-between; }
+    .stat-card-icon { font-size: 1.4rem; }
+    .stat-card-change {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+    .stat-card-change.up { background: rgba(16,185,129,0.12); color: #10b981; }
+    .stat-card-change.down { background: rgba(239,68,68,0.12); color: #ef4444; }
+    .stat-card-value { font-family: var(--font-display); font-size: 2rem; font-weight: 700; }
+    .stat-card-label { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* CONTENT GRID */
+    .content-grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
+
+    /* FEED */
+    .feed { display: flex; flex-direction: column; gap: 16px; }
+
+    /* POST COMPOSER */
+    .post-composer {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .composer-top { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 12px; }
+    .composer-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; flex-shrink: 0; }
+    .composer-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-primary);
+      resize: none;
+      outline: none;
+      min-height: 48px;
+      transition: border-color 0.2s, min-height 0.3s;
+    }
+    .composer-input:focus { border-color: var(--accent); min-height: 100px; }
+    .composer-input::placeholder { color: var(--text-muted); }
+    .composer-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+    .composer-tool { background: none; border: none; color: var(--text-secondary); cursor: pointer; padding: 8px; border-radius: var(--radius-sm); font-size: 1rem; transition: all 0.2s; display: flex; align-items: center; gap: 6px; font-family: var(--font-body); font-size: 0.82rem; }
+    .composer-tool:hover { background: var(--surface); color: var(--text-primary); }
+
+    /* FEED POST */
+    .feed-post {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .feed-post:hover { border-color: var(--border-hover); }
+    .post-header { display: flex; align-items: flex-start; gap: 12px; padding: 16px 16px 0; }
+    .post-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--gradient); display: flex; align-items: center; justify-content: center; font-weight: 700; color: white; flex-shrink: 0; }
+    .post-user-name { font-size: 0.92rem; font-weight: 600; }
+    .post-user-role { font-size: 0.78rem; color: var(--text-secondary); margin-top: 2px; }
+    .post-time { margin-left: auto; font-size: 0.75rem; color: var(--text-muted); white-space: nowrap; }
+    .post-body { padding: 12px 16px; font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; }
+    .post-tag { color: var(--accent); cursor: pointer; }
+    .post-image { width: 100%; max-height: 300px; object-fit: cover; }
+    .post-actions { display: flex; align-items: center; gap: 0; padding: 8px 8px; border-top: 1px solid var(--border); }
+    .post-action-btn { display: flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: var(--radius-sm); background: none; border: none; color: var(--text-secondary); font-family: var(--font-body); font-size: 0.82rem; cursor: pointer; transition: all 0.2s; flex: 1; justify-content: center; }
+    .post-action-btn:hover { background: var(--surface); color: var(--text-primary); }
+    .post-action-btn.liked { color: #ef4444; }
+    .post-action-btn.liked:hover { background: rgba(239,68,68,0.08); }
+
+    /* RIGHT PANEL */
+    .right-panel {
+      background: var(--bg-2);
+      border-left: 1px solid var(--border);
+      padding: 24px 16px;
+      position: sticky;
+      top: 60px;
+      height: calc(100vh - 60px);
+      overflow-y: auto;
+    }
+    .right-panel-section { margin-bottom: 28px; }
+    .panel-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; color: var(--text-primary); }
+
+    /* Profile completion */
+    .profile-complete-card {
+      background: var(--gradient-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+    .profile-complete-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .profile-complete-title { font-size: 0.88rem; font-weight: 600; }
+    .profile-complete-pct { font-size: 0.82rem; color: var(--accent); font-weight: 700; }
+
+    /* Job suggestions */
+    .job-suggestion {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .job-suggestion:hover { background: var(--surface); }
+    .job-sug-logo { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+    .job-sug-title { font-size: 0.85rem; font-weight: 500; }
+    .job-sug-company { font-size: 0.75rem; color: var(--text-secondary); }
+    .job-sug-apply { margin-left: auto; }
+
+    /* People to connect */
+    .connect-person {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      transition: background 0.2s;
+    }
+    .connect-person:hover { background: var(--surface); }
+    .person-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; color: white; flex-shrink: 0; }
+    .person-name { font-size: 0.85rem; font-weight: 500; }
+    .person-role { font-size: 0.75rem; color: var(--text-secondary); }
+    .connect-btn {
+      margin-left: auto;
+      padding: 4px 12px;
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      background: none;
+      color: var(--accent);
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .connect-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    .connect-btn.connected { background: rgba(16,185,129,0.1); color: #10b981; border-color: rgba(16,185,129,0.3); }
+
+    @media (max-width: 1200px) {
+      .app-layout { grid-template-columns: 220px 1fr; }
+      .right-panel { display: none; }
+      .content-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main-content { padding: 16px; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+
+  <div class="app-layout">
+    <!-- TOP NAVBAR -->
+    <nav class="app-navbar">
+      <a href="../index.html" class="app-logo">
+        <span style="color:var(--accent)">◈</span>
+        Career<span style="color:var(--accent)">Sphere</span>
+      </a>
+      <div class="app-search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search jobs, people, companies..." />
+      </div>
+      <div class="nav-right">
+        <a href="jobs.html" class="btn btn-ghost" style="font-size:0.85rem">Browse Jobs</a>
+        <button class="theme-toggle" id="themeToggle"><span class="theme-icon">☽</span></button>
+        <button class="notif-btn" onclick="openModal('notifModal')">
+          🔔
+          <span class="notif-dot"></span>
+        </button>
+        <div class="user-menu" onclick="window.location='profile.html'">
+          <div class="user-avatar" id="userAvatarNav">JD</div>
+          <span class="user-name" id="userNameNav">John Doe</span>
+          <span style="color:var(--text-muted);font-size:0.8rem">▾</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Main</div>
+        <a href="dashboard.html" class="sidebar-link active"><span class="icon">🏠</span> Feed</a>
+        <a href="jobs.html" class="sidebar-link"><span class="icon">💼</span> Jobs <span class="sidebar-badge">12</span></a>
+        <a href="messages.html" class="sidebar-link"><span class="icon">💬</span> Messages <span class="sidebar-badge">3</span></a>
+        <a href="network.html" class="sidebar-link"><span class="icon">🔗</span> Network</a>
+        <a href="profile.html" class="sidebar-link"><span class="icon">👤</span> Profile</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Career</div>
+        <a href="applications.html" class="sidebar-link"><span class="icon">📊</span> Applications</a>
+        <a href="saved-jobs.html" class="sidebar-link"><span class="icon">🎯</span> Saved Jobs</a>
+        <a href="skills.html" class="sidebar-link"><span class="icon">🏆</span> Skills</a>
+        <a href="resume.html" class="sidebar-link"><span class="icon">📄</span> Resume</a>
+      </div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">Account</div>
+        <a href="settings.html" class="sidebar-link"><span class="icon">⚙️</span> Settings</a>
+        <a href="#" class="sidebar-link" onclick="logout()"><span class="icon">🚪</span> Sign Out</a>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <h1 class="page-title" id="dashGreeting">Good morning, John! 👋</h1>
+      <p class="page-sub">Here's what's happening in your career world today.</p>
+
+      <!-- STATS -->
+      <div class="stats-row stagger-children">
+        <a href="profile-views.html" class="stat-card" style="text-decoration:none;color:inherit">
+          <div class="stat-card-header">
+            <span class="stat-card-icon">👁</span>
+            <span class="stat-card-change up">+18%</span>
+          </div>
+          <div class="stat-card-value" data-target="247">0</div>
+          <div class="stat-card-label">Profile Views</div>
+        </a>
+        <a href="applications.html" class="stat-card" style="text-decoration:none;color:inherit">
+          <div class="stat-card-header">
+            <span class="stat-card-icon">📨</span>
+            <span class="stat-card-change up">+5</span>
+          </div>
+          <div class="stat-card-value" data-target="14">0</div>
+          <div class="stat-card-label">Applications Sent</div>
+        </a>
+        <a href="connections.html" class="stat-card" style="text-decoration:none;color:inherit">
+          <div class="stat-card-header">
+            <span class="stat-card-icon">🔗</span>
+            <span class="stat-card-change up">+12</span>
+          </div>
+          <div class="stat-card-value" data-target="312">0</div>
+          <div class="stat-card-label">Connections</div>
+        </a>
+        <a href="interviews.html" class="stat-card" style="text-decoration:none;color:inherit">
+          <div class="stat-card-header">
+            <span class="stat-card-icon">📅</span>
+            <span class="stat-card-change up">+2</span>
+          </div>
+          <div class="stat-card-value" data-target="3">0</div>
+          <div class="stat-card-label">Interviews Scheduled</div>
+        </a>
+      </div>
+
+      <!-- CONTENT GRID -->
+      <div class="content-grid">
+        <div class="feed">
+          <!-- POST COMPOSER -->
+          <div class="post-composer">
+            <div class="composer-top">
+              <div class="composer-avatar" id="composerAvatar">JD</div>
+              <textarea class="composer-input" placeholder="Share an update, article, or achievement..."></textarea>
+            </div>
+            <div class="composer-actions">
+              <button class="composer-tool">📷 Photo</button>
+              <button class="composer-tool">🎥 Video</button>
+              <button class="composer-tool">📄 Article</button>
+              <button class="btn btn-primary" onclick="submitPost()" style="padding:8px 20px;font-size:0.85rem">Post</button>
+            </div>
+          </div>
+
+          <!-- FEED POSTS -->
+          <div id="feedPosts">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+      <!-- Profile Completion -->
+      <div class="profile-complete-card">
+        <div class="profile-complete-header">
+          <span class="profile-complete-title">Profile Strength</span>
+          <span class="profile-complete-pct">72%</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="--target-width:72%"></div></div>
+        <p style="font-size:0.78rem;color:var(--text-secondary);margin-top:10px">Add your work experience to boost visibility by 3x</p>
+        <a href="profile.html" class="btn btn-outline" style="margin-top:12px;width:100%;justify-content:center;font-size:0.82rem;padding:8px">Complete Profile →</a>
+      </div>
+
+      <!-- Job Suggestions -->
+      <div class="right-panel-section">
+        <p class="panel-title">🎯 Recommended Jobs</p>
+        <div id="rightJobs"></div>
+        <a href="jobs.html" style="font-size:0.82rem;color:var(--accent);display:block;padding:8px 10px">See all jobs →</a>
+      </div>
+
+      <!-- People to Connect -->
+      <div class="right-panel-section">
+        <p class="panel-title">👥 People You May Know</p>
+        <div id="rightPeople"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- NOTIFICATION MODAL -->
+  <div class="modal-overlay" id="notifModal">
+    <div class="modal" style="max-width:400px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <h3 style="font-size:1.1rem">Notifications</h3>
+        <button class="modal-close" onclick="closeModal('notifModal')">×</button>
+      </div>
+      <div id="notifList"></div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

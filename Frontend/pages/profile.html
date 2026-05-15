@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — CareerSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    body { overflow-x: hidden; }
+
+    .profile-layout { display: grid; grid-template-columns: 260px 1fr 280px; min-height: 100vh; }
+
+    /* SIDEBAR (reuse from dashboard) */
+    .sidebar {
+      background: var(--bg-2); border-right: 1px solid var(--border);
+      padding: 20px 16px; display: flex; flex-direction: column; gap: 4px;
+      position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .sidebar-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; padding: 0 12px; margin-bottom: 20px; }
+    .sidebar-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .sidebar-link:hover { background: var(--surface); color: var(--text-primary); }
+    .sidebar-link.active { background: rgba(124,58,237,0.12); color: var(--accent); }
+    .sidebar-link .icon { font-size: 1.1rem; width: 20px; text-align: center; }
+    .sidebar-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); padding: 0 12px; margin: 12px 0 4px; }
+
+    /* MAIN */
+    .profile-main { background: var(--bg); overflow-y: auto; }
+
+    /* COVER + HERO */
+    .profile-cover {
+      height: 200px; position: relative;
+      background: linear-gradient(135deg, #7c3aed 0%, #06b6d4 50%, #7c3aed 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 8s ease infinite;
+    }
+    @keyframes gradientShift { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+    .cover-actions { position: absolute; top: 16px; right: 16px; display: flex; gap: 8px; }
+    .cover-btn { background: rgba(0,0,0,0.4); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.2); border-radius: var(--radius-sm); padding: 7px 14px; color: white; font-family: var(--font-body); font-size: 0.82rem; cursor: pointer; transition: all 0.2s; }
+    .cover-btn:hover { background: rgba(0,0,0,0.6); }
+
+    .profile-hero { padding: 0 32px 28px; position: relative; }
+    .profile-avatar-wrap { position: relative; display: inline-block; margin-top: -56px; margin-bottom: 12px; }
+    .profile-avatar {
+      width: 112px; height: 112px; border-radius: 50%;
+      background: var(--gradient); border: 4px solid var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; color: white;
+    }
+    .avatar-edit-btn { position: absolute; bottom: 4px; right: 4px; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.75rem; }
+
+    .profile-header-row { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .profile-name { font-size: 1.8rem; font-weight: 700; margin-bottom: 4px; }
+    .profile-headline { font-size: 1rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .profile-meta { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.82rem; color: var(--text-muted); }
+    .profile-meta span { display: flex; align-items: center; gap: 5px; }
+    .profile-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .profile-stats-row { display: flex; gap: 24px; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .profile-stat { text-align: center; cursor: pointer; }
+    .profile-stat-val { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; display: block; }
+    .profile-stat-lbl { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* SECTIONS */
+    .profile-section {
+      margin: 0 32px 20px;
+      background: var(--bg-2); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 16px; border-bottom: 1px solid var(--border); }
+    .section-head h2 { font-size: 1rem; font-weight: 700; }
+    .section-edit { background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 5px 12px; color: var(--text-secondary); font-family: var(--font-body); font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+    .section-edit:hover { border-color: var(--accent); color: var(--accent); }
+    .section-body { padding: 20px; }
+
+    /* ABOUT */
+    .about-text { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+    .read-more { color: var(--accent); cursor: pointer; font-size: 0.85rem; margin-top: 6px; display: inline-block; }
+
+    /* EXPERIENCE */
+    .exp-item { display: flex; gap: 14px; padding: 0 0 20px; margin-bottom: 20px; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .exp-logo { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+    .exp-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .exp-company { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 3px; }
+    .exp-duration { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+    .exp-desc { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; }
+
+    /* EDUCATION */
+    .edu-item { display: flex; gap: 14px; margin-bottom: 18px; }
+    .edu-item:last-child { margin-bottom: 0; }
+    .edu-logo { width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; background: var(--surface); border: 1px solid var(--border); }
+    .edu-degree { font-size: 0.95rem; font-weight: 600; margin-bottom: 2px; }
+    .edu-school { font-size: 0.85rem; color: var(--text-secondary); }
+    .edu-year { font-size: 0.78rem; color: var(--text-muted); margin-top: 3px; }
+
+    /* SKILLS */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill-chip {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 14px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+    }
+    .skill-chip:hover { border-color: var(--accent); background: rgba(124,58,237,0.06); }
+    .skill-chip .endorsements { font-size: 0.75rem; color: var(--accent); font-weight: 600; }
+    .endorse-btn { font-size: 0.7rem; background: rgba(124,58,237,0.1); color: var(--accent); border: none; padding: 2px 7px; border-radius: 100px; cursor: pointer; transition: all 0.2s; }
+    .endorse-btn:hover { background: var(--accent); color: white; }
+
+    /* CERTIFICATIONS */
+    .cert-item { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+    .cert-item:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .cert-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .cert-name { font-size: 0.9rem; font-weight: 600; }
+    .cert-issuer { font-size: 0.8rem; color: var(--text-secondary); }
+    .cert-date { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* RIGHT PANEL */
+    .profile-right {
+      background: var(--bg-2); border-left: 1px solid var(--border);
+      padding: 24px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    }
+    .right-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; }
+    .right-card-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 14px; }
+
+    /* Profile strength */
+    .strength-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 0.82rem; color: var(--text-secondary); }
+    .strength-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .strength-dot.done { background: #10b981; }
+    .strength-dot.todo { background: var(--border); }
+
+    /* Resume upload */
+    .resume-drop {
+      border: 2px dashed var(--border); border-radius: var(--radius-sm);
+      padding: 20px; text-align: center; cursor: pointer;
+      transition: all 0.3s; font-size: 0.82rem; color: var(--text-muted);
+    }
+    .resume-drop:hover { border-color: var(--accent); color: var(--accent); background: rgba(124,58,237,0.04); }
+
+    @media (max-width: 1100px) { .profile-layout { grid-template-columns: 1fr; } .sidebar, .profile-right { display: none; } }
+    @media (max-width: 768px) { .profile-hero { padding: 0 16px 20px; } .profile-section { margin: 0 16px 16px; } }
+  </style>
+</head>
+<body class="page-enter">
+<div class="profile-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a href="../index.html" class="sidebar-logo"><span style="color:var(--accent)">◈</span>Career<span style="color:var(--accent)">Sphere</span></a>
+    <div class="sidebar-label">Main</div>
+    <a href="dashboard.html" class="sidebar-link"><span class="icon">🏠</span> Feed</a>
+    <a href="jobs.html" class="sidebar-link"><span class="icon">💼</span> Jobs</a>
+    <a href="messages.html" class="sidebar-link"><span class="icon">💬</span> Messages</a>
+    <a href="network.html" class="sidebar-link"><span class="icon">🔗</span> Network</a>
+    <a href="profile.html" class="sidebar-link active"><span class="icon">👤</span> Profile</a>
+    <div class="sidebar-label">Career</div>
+    <a href="applications.html" class="sidebar-link"><span class="icon">📊</span> Applications</a>
+    <a href="saved-jobs.html" class="sidebar-link"><span class="icon">🎯</span> Saved Jobs</a>
+    <a href="resume.html" class="sidebar-link"><span class="icon">📄</span> Resume</a>
+    <div class="sidebar-label" style="margin-top:auto">Account</div>
+    <button class="theme-toggle" id="themeToggle" style="margin:8px 12px;width:calc(100% - 24px);border-radius:var(--radius-sm)"><span class="theme-icon">☽</span></button>
+    <a href="#" class="sidebar-link" onclick="logout()"><span class="icon">🚪</span> Sign Out</a>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="profile-main">
+    <!-- COVER -->
+    <div class="profile-cover">
+      <div class="cover-actions">
+        <button class="cover-btn" onclick="document.getElementById('coverInput').click()">📷 Edit Cover</button>
+        <input type="file" id="coverInput" accept="image/*" style="display:none" onchange="changeCover(this)" />
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <div class="profile-hero">
+      <div class="profile-header-row">
+        <div>
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profileAvatar">JD</div>
+            <div class="avatar-edit-btn" onclick="document.getElementById('avatarInput').click()">✏️</div>
+            <input type="file" id="avatarInput" accept="image/*" style="display:none" onchange="changeAvatar(this)" />
+          </div>
+          <h1 class="profile-name" id="profileName">John Doe</h1>
+          <p class="profile-headline" id="profileHeadline">Full Stack Developer · Open to Work 🟢</p>
+          <div class="profile-meta">
+            <span>📍 Bengaluru, Karnataka</span>
+            <span>🎓 VIT University</span>
+            <span>🔗 <a href="#" style="color:var(--accent)">linkedin.com/in/johndoe</a></span>
+          </div>
+        </div>
+        <div class="profile-actions">
+          <button class="btn btn-primary" onclick="openModal('editProfileModal')">✏️ Edit Profile</button>
+          <button class="btn btn-outline" onclick="shareProfile()">🔗 Share</button>
+          <a href="resume.html" class="btn btn-ghost">📄 Resume</a>
+        </div>
+      </div>
+
+      <div class="profile-stats-row">
+        <a href="connections.html" class="profile-stat" style="text-decoration:none;color:inherit"><span class="profile-stat-val">312</span><span class="profile-stat-lbl">Connections</span></a>
+        <a href="profile-views.html" class="profile-stat" style="text-decoration:none;color:inherit"><span class="profile-stat-val">247</span><span class="profile-stat-lbl">Profile Views</span></a>
+        <a href="applications.html" class="profile-stat" style="text-decoration:none;color:inherit"><span class="profile-stat-val">14</span><span class="profile-stat-lbl">Applications</span></a>
+        <div class="profile-stat"><span class="profile-stat-val">8</span><span class="profile-stat-lbl">Endorsements</span></div>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <div class="profile-section reveal">
+      <div class="section-head">
+        <h2>About</h2>
+        <button class="section-edit" onclick="openModal('editAboutModal')">+ Edit</button>
+      </div>
+      <div class="section-body">
+        <p class="about-text" id="aboutText">
+          Full Stack Developer with 4+ years of experience building scalable web applications. Passionate about clean code, great UX, and solving real-world problems through technology.
+          <br><br>
+          Currently working at a Series B startup in Bengaluru. I specialize in React, Node.js, and cloud infrastructure. Previously worked at Infosys and TCS.
+          <br><br>
+          Open to exciting opportunities in Product Engineering, SaaS, or Fintech.
+        </p>
+      </div>
+    </div>
+
+    <!-- EXPERIENCE -->
+    <div class="profile-section reveal">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <button class="section-edit" onclick="openModal('addExpModal')">+ Add</button>
+      </div>
+      <div class="section-body" id="expList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- EDUCATION -->
+    <div class="profile-section reveal">
+      <div class="section-head">
+        <h2>Education</h2>
+        <button class="section-edit">+ Add</button>
+      </div>
+      <div class="section-body">
+        <div class="edu-item">
+          <div class="edu-logo">🎓</div>
+          <div>
+            <p class="edu-degree">B.Tech — Computer Science & Engineering</p>
+            <p class="edu-school">VIT University, Vellore</p>
+            <p class="edu-year">2016 – 2020 · CGPA: 8.7</p>
+          </div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-logo">🏫</div>
+          <div>
+            <p class="edu-degree">Class XII — Science (PCM + CS)</p>
+            <p class="edu-school">Delhi Public School, Bengaluru</p>
+            <p class="edu-year">2014 – 2016 · 94.2%</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SKILLS -->
+    <div class="profile-section reveal">
+      <div class="section-head">
+        <h2>Skills & Endorsements</h2>
+        <button class="section-edit" onclick="openModal('addSkillModal')">+ Add Skill</button>
+      </div>
+      <div class="section-body">
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- CERTIFICATIONS -->
+    <div class="profile-section reveal" style="margin-bottom:40px">
+      <div class="section-head">
+        <h2>Certifications</h2>
+        <button class="section-edit">+ Add</button>
+      </div>
+      <div class="section-body">
+        <div class="cert-item">
+          <span class="cert-icon">☁️</span>
+          <div>
+            <p class="cert-name">AWS Certified Solutions Architect</p>
+            <p class="cert-issuer">Amazon Web Services</p>
+            <p class="cert-date">Issued Jan 2023 · Expires Jan 2026</p>
+          </div>
+          <a href="#" class="btn btn-ghost" style="margin-left:auto;font-size:0.75rem;padding:5px 10px">View</a>
+        </div>
+        <div class="cert-item">
+          <span class="cert-icon">⚛️</span>
+          <div>
+            <p class="cert-name">React Advanced Patterns</p>
+            <p class="cert-issuer">Frontend Masters</p>
+            <p class="cert-date">Issued Aug 2022</p>
+          </div>
+          <a href="#" class="btn btn-ghost" style="margin-left:auto;font-size:0.75rem;padding:5px 10px">View</a>
+        </div>
+        <div class="cert-item">
+          <span class="cert-icon">🐳</span>
+          <div>
+            <p class="cert-name">Certified Kubernetes Administrator</p>
+            <p class="cert-issuer">Cloud Native Computing Foundation</p>
+            <p class="cert-date">Issued Mar 2023</p>
+          </div>
+          <a href="#" class="btn btn-ghost" style="margin-left:auto;font-size:0.75rem;padding:5px 10px">View</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- RIGHT PANEL -->
+  <aside class="profile-right">
+    <!-- Profile Strength -->
+    <div class="right-card">
+      <p class="right-card-title">Profile Strength</p>
+      <div style="text-align:center;margin-bottom:14px">
+        <div style="position:relative;display:inline-block">
+          <svg width="80" height="80" viewBox="0 0 80 80">
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--border)" stroke-width="6"/>
+            <circle cx="40" cy="40" r="32" fill="none" stroke="var(--accent)" stroke-width="6" stroke-dasharray="201" stroke-dashoffset="56" stroke-linecap="round" transform="rotate(-90 40 40)" style="transition:stroke-dashoffset 1s ease"/>
+          </svg>
+          <span style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-display);font-size:1.1rem;font-weight:700">72%</span>
+        </div>
+      </div>
+      <div class="strength-item"><span class="strength-dot done"></span>Profile photo added</div>
+      <div class="strength-item"><span class="strength-dot done"></span>Headline written</div>
+      <div class="strength-item"><span class="strength-dot done"></span>About section filled</div>
+      <div class="strength-item"><span class="strength-dot done"></span>Work experience added</div>
+      <div class="strength-item"><span class="strength-dot todo"></span>Add 5+ skills</div>
+      <div class="strength-item"><span class="strength-dot todo"></span>Upload resume</div>
+      <div class="strength-item"><span class="strength-dot todo"></span>Get 3 endorsements</div>
+    </div>
+
+    <!-- Resume Upload -->
+    <div class="right-card">
+      <p class="right-card-title">📄 Resume</p>
+      <a href="resume.html" class="btn btn-primary" style="width:100%;justify-content:center;margin-bottom:12px">Open Resume Page</a>
+      <div class="resume-drop" id="resumeDrop" ondragover="event.preventDefault();this.classList.add('dragover')" ondragleave="this.classList.remove('dragover')" ondrop="handleResumeDrop(event)" onclick="document.getElementById('resumeFile').click()">
+        <p style="font-size:1.5rem;margin-bottom:8px">📁</p>
+        <p><span style="color:var(--accent);font-weight:600">Click to upload</span> or drag & drop</p>
+        <p style="margin-top:4px;font-size:0.75rem">PDF, DOC, DOCX (max 5MB)</p>
+      </div>
+      <input type="file" id="resumeFile" accept=".pdf,.doc,.docx" style="display:none" onchange="uploadResume(this)" />
+    </div>
+
+    <!-- Open to Work -->
+    <div class="right-card">
+      <p class="right-card-title">🟢 Open to Work</p>
+      <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px">Let recruiters know you're looking</p>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <span style="font-size:0.85rem">Show badge on profile</span>
+        <label style="position:relative;width:40px;height:22px;cursor:pointer">
+          <input type="checkbox" checked onchange="toggleOpenToWork(this.checked)" style="opacity:0;width:0;height:0;position:absolute">
+          <span id="otw-track" style="position:absolute;inset:0;background:var(--accent);border-radius:11px;transition:background 0.3s"></span>
+          <span id="otw-thumb" style="position:absolute;top:3px;left:21px;width:16px;height:16px;background:white;border-radius:50%;transition:left 0.3s"></span>
+        </label>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted)">Looking for: Full-time · Remote preferred</p>
+    </div>
+  </aside>
+</div>
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal-overlay" id="editProfileModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('editProfileModal')">×</button>
+    <h2 style="font-size:1.2rem;font-weight:700;margin-bottom:20px">Edit Profile</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+      <div>
+        <label style="display:block;font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px">First Name</label>
+        <input type="text" value="John" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:var(--font-body);font-size:0.88rem;color:var(--text-primary);outline:none" />
+      </div>
+      <div>
+        <label style="display:block;font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px">Last Name</label>
+        <input type="text" value="Doe" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:var(--font-body);font-size:0.88rem;color:var(--text-primary);outline:none" />
+      </div>
+    </div>
+    <div style="margin-bottom:12px">
+      <label style="display:block;font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px">Headline</label>
+      <input type="text" value="Full Stack Developer · Open to Work" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:var(--font-body);font-size:0.88rem;color:var(--text-primary);outline:none" />
+    </div>
+    <div style="margin-bottom:20px">
+      <label style="display:block;font-size:0.8rem;color:var(--text-secondary);margin-bottom:6px">Location</label>
+      <input type="text" value="Bengaluru, Karnataka" style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;font-family:var(--font-body);font-size:0.88rem;color:var(--text-primary);outline:none" />
+    </div>
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="closeModal('editProfileModal')" style="flex:1;justify-content:center">Cancel</button>
+      <button class="btn btn-primary" onclick="saveProfile()" style="flex:2;justify-content:center">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD SKILL MODAL -->
+<div class="modal-overlay" id="addSkillModal">
+  <div class="modal" style="max-width:400px">
+    <button class="modal-close" onclick="closeModal('addSkillModal')">×</button>
+    <h2 style="font-size:1.1rem;font-weight:700;margin-bottom:16px">Add a Skill</h2>
+    <input type="text" id="newSkillInput" placeholder="e.g. React, Python, Figma..." style="width:100%;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 14px;font-family:var(--font-body);font-size:0.9rem;color:var(--text-primary);outline:none;margin-bottom:16px" />
+    <div style="display:flex;gap:10px">
+      <button class="btn btn-ghost" onclick="closeModal('addSkillModal')" style="flex:1;justify-content:center">Cancel</button>
+      <button class="btn btn-primary" onclick="addSkill()" style="flex:1;justify-content:center">Add Skill</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container"></div>
+<script src="../js/main.js"></script>
+<script src="../js/config.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/profile.js"></script>
+</body>
+</html>

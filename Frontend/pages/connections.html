@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connections - CareerSphere</title>
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; }
+    .card { background:var(--bg-2); border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .meta { color:var(--text-secondary); font-size:0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Connections</h1>
+    <p class="meta" style="margin-bottom:14px;">Your professional connections.</p>
+    <div class="grid">
+      <div class="card"><strong>Priya Sharma</strong><div class="meta">Product Designer</div></div>
+      <div class="card"><strong>Rahul Verma</strong><div class="meta">ML Engineer</div></div>
+      <div class="card"><strong>Amit Shah</strong><div class="meta">Frontend Developer</div></div>
+      <div class="card"><strong>Meera Nair</strong><div class="meta">Product Manager</div></div>
+    </div>
+    <a class="btn btn-ghost" style="margin-top:16px" href="dashboard.html">Back to Dashboard</a>
+  </div>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>if (!requireAuth()) {}</script>
+</body>
+</html>

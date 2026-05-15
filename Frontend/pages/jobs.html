@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browse Jobs — CareerSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    body { overflow-x: hidden; }
+
+    /* TOP BAR */
+    .top-bar {
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; }
+    .top-bar-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+
+    /* JOBS LAYOUT */
+    .jobs-layout {
+      display: grid;
+      grid-template-columns: 280px 1fr 380px;
+      min-height: calc(100vh - 65px);
+    }
+
+    /* FILTER SIDEBAR */
+    .filter-sidebar {
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+      padding: 24px 20px;
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .filter-title { font-size: 1rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; }
+    .filter-clear { font-size: 0.78rem; color: var(--accent); cursor: pointer; font-weight: 500; }
+    .filter-section { margin-bottom: 24px; }
+    .filter-section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 12px; font-weight: 600; }
+
+    .filter-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 0;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      transition: color 0.2s;
+    }
+    .filter-option:hover { color: var(--text-primary); }
+    .filter-option input[type="checkbox"] { accent-color: var(--accent); width: 15px; height: 15px; }
+    .filter-count { margin-left: auto; font-size: 0.75rem; background: var(--surface); padding: 2px 8px; border-radius: 100px; }
+
+    .salary-range { margin-top: 8px; }
+    .salary-labels { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-muted); margin-bottom: 8px; }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* JOB LIST */
+    .job-list-panel {
+      padding: 24px 20px;
+      overflow-y: auto;
+      height: calc(100vh - 65px);
+      background: var(--bg);
+    }
+
+    .list-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .list-header h2 { font-size: 1.1rem; font-weight: 700; }
+    .list-header p { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+    .sort-select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      color: var(--text-secondary);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 16px;
+      margin-bottom: 20px;
+    }
+    .search-bar input { background: transparent; border: none; outline: none; font-family: var(--font-body); font-size: 0.9rem; color: var(--text-primary); flex: 1; }
+    .search-bar input::placeholder { color: var(--text-muted); }
+
+    /* JOB LIST ITEMS */
+    .job-list-item {
+      display: flex;
+      gap: 14px;
+      padding: 18px;
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .job-list-item:hover { border-color: var(--border-hover); box-shadow: 0 4px 20px rgba(0,0,0,0.2); transform: translateX(3px); }
+    .job-list-item.active { border-color: var(--accent); background: rgba(124,58,237,0.05); }
+
+    .job-list-logo {
+      width: 50px; height: 50px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .job-list-body { flex: 1; min-width: 0; }
+    .job-list-title { font-size: 0.95rem; font-weight: 600; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .job-list-company { font-size: 0.82rem; color: var(--text-secondary); margin-bottom: 8px; }
+    .job-list-meta { display: flex; gap: 8px; flex-wrap: wrap; }
+    .job-list-pill {
+      display: flex; align-items: center; gap: 4px;
+      padding: 3px 9px;
+      background: var(--surface);
+      border-radius: 100px;
+      font-size: 0.72rem;
+      color: var(--text-secondary);
+    }
+    .job-list-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex-shrink: 0; }
+    .job-list-salary { font-size: 0.88rem; font-weight: 700; color: #10b981; }
+    .job-list-time { font-size: 0.72rem; color: var(--text-muted); }
+    .save-btn { background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 4px 8px; cursor: pointer; color: var(--text-muted); font-size: 0.9rem; transition: all 0.2s; }
+    .save-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .save-btn.saved { color: var(--accent); border-color: var(--accent); background: rgba(124,58,237,0.1); }
+
+    /* HOT/NEW BADGE */
+    .job-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 2px 9px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+    .job-badge.new { background: rgba(16,185,129,0.12); color: #10b981; border: 1px solid rgba(16,185,129,0.3); }
+    .job-badge.hot { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+
+    /* JOB DETAIL */
+    .job-detail-panel {
+      background: var(--bg-2);
+      border-left: 1px solid var(--border);
+      padding: 28px;
+      position: sticky;
+      top: 65px;
+      height: calc(100vh - 65px);
+      overflow-y: auto;
+    }
+
+    .detail-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      text-align: center;
+      gap: 16px;
+      color: var(--text-muted);
+    }
+    .detail-placeholder .ph-icon { font-size: 3rem; opacity: 0.4; }
+
+    .detail-header { margin-bottom: 24px; }
+    .detail-logo { width: 60px; height: 60px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 700; margin-bottom: 16px; }
+    .detail-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 4px; }
+    .detail-company { font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 16px; }
+    .detail-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+    .detail-pill { padding: 6px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 100px; font-size: 0.8rem; color: var(--text-secondary); display: flex; align-items: center; gap: 6px; }
+    .detail-actions { display: flex; gap: 10px; margin-bottom: 28px; }
+
+    .detail-section { margin-bottom: 24px; }
+    .detail-section-title { font-size: 0.88rem; font-weight: 700; margin-bottom: 12px; color: var(--text-primary); }
+    .detail-section p, .detail-section li { font-size: 0.88rem; color: var(--text-secondary); line-height: 1.7; }
+    .detail-section ul { padding-left: 18px; }
+    .detail-section li { margin-bottom: 6px; }
+
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag { padding: 5px 12px; background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2); border-radius: 100px; font-size: 0.78rem; color: var(--accent); }
+
+    .apply-sidebar-btn { width: 100%; padding: 14px; font-size: 1rem; font-weight: 700; border-radius: var(--radius); justify-content: center; margin-top: 8px; }
+
+    @media (max-width: 1200px) {
+      .jobs-layout { grid-template-columns: 240px 1fr; }
+      .job-detail-panel { display: none; }
+    }
+    @media (max-width: 768px) {
+      .jobs-layout { grid-template-columns: 1fr; }
+      .filter-sidebar { display: none; }
+    }
+  </style>
+</head>
+<body class="page-enter">
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <a href="../index.html" class="top-bar-logo">
+      <span style="color:var(--accent)">◈</span>
+      Career<span style="color:var(--accent)">Sphere</span>
+    </a>
+    <div class="top-bar-actions">
+      <button class="theme-toggle" id="themeToggle"><span class="theme-icon">☽</span></button>
+      <a href="dashboard.html" class="btn btn-ghost" style="font-size:0.85rem">Dashboard</a>
+      <a href="login.html" class="btn btn-primary" style="font-size:0.85rem" id="authBtn">Sign In</a>
+    </div>
+  </div>
+
+  <div class="jobs-layout">
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-sidebar">
+      <div class="filter-title">
+        Filters
+        <span class="filter-clear" onclick="clearFilters()">Clear all</span>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Job Type</div>
+        <label class="filter-option"><input type="checkbox" checked /> Remote <span class="filter-count">312</span></label>
+        <label class="filter-option"><input type="checkbox" /> Hybrid <span class="filter-count">228</span></label>
+        <label class="filter-option"><input type="checkbox" /> On-site <span class="filter-count">156</span></label>
+        <label class="filter-option"><input type="checkbox" /> Contract <span class="filter-count">84</span></label>
+        <label class="filter-option"><input type="checkbox" /> Internship <span class="filter-count">67</span></label>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Experience Level</div>
+        <label class="filter-option"><input type="checkbox" /> Entry Level <span class="filter-count">145</span></label>
+        <label class="filter-option"><input type="checkbox" checked /> Mid Level <span class="filter-count">298</span></label>
+        <label class="filter-option"><input type="checkbox" checked /> Senior <span class="filter-count">187</span></label>
+        <label class="filter-option"><input type="checkbox" /> Lead / Manager <span class="filter-count">93</span></label>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Salary Range (LPA)</div>
+        <div class="salary-range">
+          <div class="salary-labels">
+            <span>₹5 LPA</span>
+            <span id="salaryVal">₹50 LPA</span>
+          </div>
+          <input type="range" min="5" max="100" value="50" id="salaryRange" oninput="document.getElementById('salaryVal').textContent='₹'+this.value+' LPA'" />
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Location</div>
+        <label class="filter-option"><input type="checkbox" checked /> Bengaluru <span class="filter-count">421</span></label>
+        <label class="filter-option"><input type="checkbox" /> Mumbai <span class="filter-count">287</span></label>
+        <label class="filter-option"><input type="checkbox" /> Hyderabad <span class="filter-count">213</span></label>
+        <label class="filter-option"><input type="checkbox" /> Pune <span class="filter-count">178</span></label>
+        <label class="filter-option"><input type="checkbox" /> Delhi NCR <span class="filter-count">156</span></label>
+        <label class="filter-option"><input type="checkbox" /> Remote (Any) <span class="filter-count">312</span></label>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-section-title">Domain</div>
+        <label class="filter-option"><input type="checkbox" checked /> Engineering <span class="filter-count">534</span></label>
+        <label class="filter-option"><input type="checkbox" /> Product <span class="filter-count">124</span></label>
+        <label class="filter-option"><input type="checkbox" /> Design <span class="filter-count">89</span></label>
+        <label class="filter-option"><input type="checkbox" /> Data & ML <span class="filter-count">203</span></label>
+        <label class="filter-option"><input type="checkbox" /> Marketing <span class="filter-count">76</span></label>
+        <label class="filter-option"><input type="checkbox" /> Sales <span class="filter-count">112</span></label>
+      </div>
+
+      <button class="btn btn-primary" style="width:100%;justify-content:center;margin-top:8px" onclick="applyFilters()">Apply Filters</button>
+    </aside>
+
+    <!-- JOB LIST -->
+    <div class="job-list-panel">
+      <div class="list-header">
+        <div>
+          <h2>Browse Jobs</h2>
+          <p id="jobCount">Loading jobs...</p>
+        </div>
+        <select class="sort-select" onchange="sortJobs(this.value)">
+          <option value="recent">Most Recent</option>
+          <option value="salary">Highest Salary</option>
+          <option value="match">Best Match</option>
+          <option value="company">Company A-Z</option>
+        </select>
+      </div>
+
+      <div class="search-bar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <input type="text" placeholder="Search jobs by title, company, or skill..." id="jobSearch" oninput="filterJobList(this.value)" />
+      </div>
+
+      <div id="jobListContainer">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- JOB DETAIL -->
+    <div class="job-detail-panel" id="jobDetailPanel">
+      <div class="detail-placeholder" id="detailPlaceholder">
+        <span class="ph-icon">💼</span>
+        <p style="font-size:0.95rem;font-weight:600">Select a job to view details</p>
+        <p style="font-size:0.82rem">Click any job card to see the full description</p>
+      </div>
+      <div id="jobDetailContent" style="display:none"></div>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/jobs.js"></script>
+</body>
+</html>

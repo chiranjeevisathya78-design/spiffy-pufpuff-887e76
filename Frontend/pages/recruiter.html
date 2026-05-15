@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Recruiter Dashboard — CareerSphere</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles/main.css" />
+  <link rel="stylesheet" href="../styles/animations.css" />
+  <link rel="stylesheet" href="../styles/dark-mode.css" />
+  <style>
+    body { overflow-x: hidden; }
+
+    .rec-layout { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .rec-sidebar {
+      background: var(--bg-2);
+      border-right: 1px solid var(--border);
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+    .sidebar-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; padding: 0 12px; margin-bottom: 24px; }
+    .rec-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: var(--radius-sm); color: var(--text-secondary); font-size: 0.88rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+    .rec-link:hover { background: var(--surface); color: var(--text-primary); }
+    .rec-link.active { background: rgba(124,58,237,0.12); color: var(--accent); }
+    .rec-link .icon { font-size: 1.1rem; width: 20px; text-align: center; }
+    .rec-badge { margin-left: auto; background: var(--accent); color: white; font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 100px; }
+    .sidebar-section-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); padding: 0 12px; margin: 12px 0 4px; }
+    .sidebar-bottom { margin-top: auto; }
+
+    /* MAIN */
+    .rec-main { background: var(--bg); }
+
+    /* TOP NAV */
+    .rec-topnav {
+      background: var(--bg-2);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .rec-topnav h1 { font-size: 1.15rem; font-weight: 700; }
+    .topnav-right { margin-left: auto; display: flex; gap: 8px; }
+
+    /* CONTENT */
+    .rec-content { padding: 28px; }
+
+    /* STATS */
+    .rec-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+    .rec-stat {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      transition: all 0.3s;
+    }
+    .rec-stat:hover { border-color: var(--border-hover); transform: translateY(-3px); box-shadow: var(--shadow); }
+    .rec-stat-icon { font-size: 1.5rem; margin-bottom: 12px; }
+    .rec-stat-value { font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; }
+    .rec-stat-label { font-size: 0.82rem; color: var(--text-secondary); margin-top: 4px; }
+    .rec-stat-trend { font-size: 0.75rem; font-weight: 600; margin-top: 8px; }
+    .rec-stat-trend.up { color: #10b981; }
+    .rec-stat-trend.down { color: #ef4444; }
+
+    /* GRID */
+    .rec-grid { display: grid; grid-template-columns: 1fr 360px; gap: 24px; }
+
+    /* JOB POSTINGS TABLE */
+    .rec-table-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .rec-card-header { padding: 18px 20px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+    .rec-card-title { font-size: 0.95rem; font-weight: 700; }
+
+    table { width: 100%; border-collapse: collapse; }
+    th { padding: 10px 16px; text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); background: var(--surface); font-weight: 600; }
+    td { padding: 14px 16px; border-top: 1px solid var(--border); font-size: 0.88rem; vertical-align: middle; }
+    tr:hover td { background: var(--surface); }
+
+    .status-badge { padding: 3px 10px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+    .status-badge.active { background: rgba(16,185,129,0.12); color: #10b981; }
+    .status-badge.paused { background: rgba(245,158,11,0.12); color: #f59e0b; }
+    .status-badge.closed { background: rgba(107,114,128,0.12); color: #6b7280; }
+
+    .table-actions { display: flex; gap: 6px; }
+    .tbl-btn { padding: 4px 10px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: none; color: var(--text-secondary); font-family: var(--font-body); font-size: 0.75rem; cursor: pointer; transition: all 0.2s; }
+    .tbl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tbl-btn.danger:hover { border-color: #ef4444; color: #ef4444; }
+
+    /* RIGHT COLUMN */
+    .rec-right { display: flex; flex-direction: column; gap: 20px; }
+
+    /* POST JOB CARD */
+    .post-job-card {
+      background: var(--gradient-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .post-job-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .post-job-card p { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 16px; line-height: 1.5; }
+
+    /* APPLICANT CARD */
+    .applicant-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .applicant-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); transition: background 0.2s; cursor: pointer; }
+    .applicant-item:first-of-type { border-top: none; }
+    .applicant-item:hover { background: var(--surface); }
+    .applicant-avatar { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; font-weight: 700; color: white; flex-shrink: 0; }
+    .applicant-name { font-size: 0.88rem; font-weight: 600; }
+    .applicant-role { font-size: 0.75rem; color: var(--text-secondary); }
+    .applicant-match { margin-left: auto; font-size: 0.75rem; font-weight: 700; color: #10b981; background: rgba(16,185,129,0.1); padding: 3px 9px; border-radius: 100px; }
+
+    /* MODAL */
+    .form-group { margin-bottom: 16px; }
+    .form-label { display: block; font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); margin-bottom: 7px; }
+    .form-input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 14px; font-family: var(--font-body); font-size: 0.88rem; color: var(--text-primary); outline: none; transition: border-color 0.2s; }
+    .form-input:focus { border-color: var(--accent); }
+    .form-input::placeholder { color: var(--text-muted); }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+    select.form-input { cursor: pointer; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    @media (max-width: 1100px) { .rec-grid { grid-template-columns: 1fr; } .rec-right { display: none; } }
+    @media (max-width: 768px) { .rec-layout { grid-template-columns: 1fr; } .rec-sidebar { display: none; } .rec-stats { grid-template-columns: repeat(2,1fr); } }
+  </style>
+</head>
+<body class="page-enter">
+
+  <div class="rec-layout">
+    <!-- SIDEBAR -->
+    <aside class="rec-sidebar">
+      <a href="../index.html" class="sidebar-logo">
+        <span style="color:var(--accent)">◈</span>
+        Career<span style="color:var(--accent)">Sphere</span>
+      </a>
+      <div class="sidebar-section-label">Recruiter</div>
+      <a href="recruiter.html" class="rec-link active"><span class="icon">📊</span> Dashboard</a>
+      <a href="#" class="rec-link" onclick="openModal('postJobModal')"><span class="icon">➕</span> Post a Job</a>
+      <a href="#" class="rec-link"><span class="icon">💼</span> My Jobs <span class="rec-badge">5</span></a>
+      <a href="recruiter-applicants.html" class="rec-link"><span class="icon">👥</span> Applicants <span class="rec-badge">24</span></a>
+      <a href="recruiter-shortlisted.html" class="rec-link"><span class="icon">⭐</span> Shortlisted</a>
+      <a href="recruiter-interviews.html" class="rec-link"><span class="icon">📅</span> Interviews</a>
+
+      <div class="sidebar-section-label">Tools</div>
+      <a href="recruiter-search.html" class="rec-link"><span class="icon">🔍</span> Search Talent</a>
+      <a href="recruiter-analytics.html" class="rec-link"><span class="icon">📈</span> Analytics</a>
+      <a href="messages.html" class="rec-link"><span class="icon">💬</span> Messages</a>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-section-label">Account</div>
+        <a href="settings.html" class="rec-link"><span class="icon">⚙️</span> Settings</a>
+        <button class="theme-toggle" id="themeToggle" style="margin:8px 12px;width:calc(100% - 24px);border-radius:var(--radius-sm)"><span class="theme-icon">☽</span> Toggle Theme</button>
+        <a href="#" class="rec-link" onclick="logout()"><span class="icon">🚪</span> Sign Out</a>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="rec-main">
+      <div class="rec-topnav">
+        <div>
+          <h1>Recruiter Dashboard</h1>
+        </div>
+        <div class="topnav-right">
+          <button class="btn btn-primary" onclick="openModal('postJobModal')">+ Post a Job</button>
+          <button class="notif-btn" style="width:38px;height:38px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;position:relative">
+            🔔 <span style="position:absolute;top:7px;right:7px;width:8px;height:8px;background:#ef4444;border-radius:50%;border:2px solid var(--bg-2)"></span>
+          </button>
+          <a href="profile.html" style="display:flex;align-items:center;gap:10px;padding:6px 12px 6px 6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;color:inherit">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;color:white" id="recAvatarNav">HR</div>
+            <span style="font-size:0.85rem;font-weight:500" id="recNameNav">Recruiter</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="rec-content">
+        <!-- STATS -->
+        <div class="rec-stats stagger-children">
+          <div class="rec-stat">
+            <div class="rec-stat-icon">💼</div>
+            <div class="rec-stat-value" data-target="5">0</div>
+            <div class="rec-stat-label">Active Job Posts</div>
+            <div class="rec-stat-trend up">↑ 2 this month</div>
+          </div>
+          <div class="rec-stat">
+            <div class="rec-stat-icon">📨</div>
+            <div class="rec-stat-value" data-target="124">0</div>
+            <div class="rec-stat-label">Total Applications</div>
+            <div class="rec-stat-trend up">↑ 18 today</div>
+          </div>
+          <div class="rec-stat">
+            <div class="rec-stat-icon">⭐</div>
+            <div class="rec-stat-value" data-target="18">0</div>
+            <div class="rec-stat-label">Shortlisted</div>
+            <div class="rec-stat-trend up">↑ 4 new</div>
+          </div>
+          <div class="rec-stat">
+            <div class="rec-stat-icon">👁</div>
+            <div class="rec-stat-value" data-target="2840">0</div>
+            <div class="rec-stat-label">Job Views</div>
+            <div class="rec-stat-trend up">↑ 340 this week</div>
+          </div>
+        </div>
+
+        <div class="rec-grid">
+          <!-- JOB POSTS TABLE -->
+          <div>
+            <div class="rec-table-card">
+              <div class="rec-card-header">
+                <p class="rec-card-title">My Job Postings</p>
+                <button class="btn btn-primary" style="padding:7px 16px;font-size:0.82rem" onclick="openModal('postJobModal')">+ New Post</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Applicants</th>
+                    <th>Posted</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="jobTable">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+
+            <!-- RECENT APPLICANTS -->
+            <div class="rec-table-card" style="margin-top:20px">
+              <div class="rec-card-header">
+                <p class="rec-card-title">Recent Applicants</p>
+                <a href="recruiter-applicants.html" style="font-size:0.82rem;color:var(--accent)">View all →</a>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Candidate</th>
+                    <th>Applied For</th>
+                    <th>Experience</th>
+                    <th>Match</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="applicantTable">
+                  <!-- Populated by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL -->
+          <div class="rec-right">
+            <!-- Post Job CTA -->
+            <div class="post-job-card">
+              <h3>🚀 Post a New Job</h3>
+              <p>Reach 50,000+ qualified candidates across India. Get applications within hours.</p>
+              <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="openModal('postJobModal')">Post Job for Free</button>
+            </div>
+
+            <!-- Top Applicants -->
+            <div class="applicant-card">
+              <div class="rec-card-header" style="padding:14px 16px">
+                <p class="rec-card-title">🌟 Top Candidates</p>
+                <a href="recruiter-candidates.html" style="font-size:0.78rem;color:var(--accent)">See all</a>
+              </div>
+              <div id="topCandidates"></div>
+            </div>
+
+            <!-- Quick Stats -->
+            <a href="recruiter-analytics.html#funnel" class="rec-table-card" style="padding:20px;display:block;text-decoration:none;color:inherit">
+              <p class="rec-card-title" style="margin-bottom:16px">📊 Application Funnel</p>
+              <div id="funnelStats"></div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST JOB MODAL -->
+  <div class="modal-overlay" id="postJobModal">
+    <div class="modal" style="max-width:600px;max-height:90vh;overflow-y:auto">
+      <button class="modal-close" onclick="closeModal('postJobModal')">×</button>
+      <h2 style="font-size:1.3rem;font-weight:700;margin-bottom:6px">Post a New Job</h2>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:24px">Fill in the details to attract the right candidates</p>
+
+      <form id="postJobForm" onsubmit="submitJob(event)">
+        <div class="form-group">
+          <label class="form-label">Job Title *</label>
+          <input type="text" class="form-input" placeholder="e.g. Senior React Developer" required />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Company Name *</label>
+            <input type="text" class="form-input" placeholder="Your company" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location *</label>
+            <input type="text" class="form-input" placeholder="Bengaluru / Remote" required />
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Job Type</label>
+            <select class="form-input">
+              <option>Full Time</option>
+              <option>Part Time</option>
+              <option>Contract</option>
+              <option>Internship</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Work Mode</label>
+            <select class="form-input">
+              <option>On-site</option>
+              <option>Remote</option>
+              <option>Hybrid</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label">Salary Range (LPA)</label>
+            <input type="text" class="form-input" placeholder="e.g. 20–35" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Experience Required</label>
+            <input type="text" class="form-input" placeholder="e.g. 3–5 years" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Job Description *</label>
+          <textarea class="form-input" placeholder="Describe the role, team, and what the candidate will work on..." rows="4" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Required Skills</label>
+          <input type="text" class="form-input" placeholder="React, TypeScript, Node.js (comma separated)" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Application Deadline</label>
+          <input type="date" class="form-input" />
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <button type="button" class="btn btn-ghost" onclick="closeModal('postJobModal')" style="flex:1;justify-content:center">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex:2;justify-content:center">🚀 Post Job</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container"></div>
+  <script src="../js/main.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/recruiter.js"></script>
+</body>
+</html>
